@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BenriDev Portfolio</title>
+<link rel="icon" href="favicon.ico">
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap');
+
+  :root {
+    --main-bg: #dce4ff;
+    --accent: #95a8ff;
+    --accent-light: #b8c6ff;
+    --card-bg: #ffffff;
+    --text-color: #444;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    margin: 0;
+    background: var(--main-bg);
+    color: var(--text-color);
+    line-height: 1.7;
+    cursor: default; /* 通常はカーソル表示 */
+  }
+
+  header {
+    background: linear-gradient(135deg, var(--accent-light), var(--accent));
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+    position: relative;
+    z-index: 10;
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: 2.3rem;
+    letter-spacing: 1px;
+  }
+
+  nav {
+    margin-top: 15px;
+  }
+
+  nav a {
+    position: relative;
+    display: inline-block;
+    margin: 0 12px;
+    padding: 10px 18px;
+    font-weight: 700;
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    background: var(--accent-light);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: transform 0.2s, background 0.2s;
+    z-index: 5;
+  }
+
+  nav a:hover {
+    background: var(--accent);
+    transform: scale(1.05);
+  }
+
+  section {
+    padding: 50px 20px;
+    max-width: 1000px;
+    margin: auto;
+    position: relative;
+    z-index: 5;
+  }
+
+  section h2 {
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+    display: inline-block;
+  }
+
+  section h2::after {
+    content: "";
+    display: block;
+    height: 4px;
+    width: 50px;
+    background: var(--accent);
+    margin: 8px auto 0;
+    border-bottom: 2px;
+  }
+
+  .intro {
+    text-align: center;
+    background: #f5f7ff;
+    padding: 30px;
+    border-radius: 30px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+
+  .works {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.07);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+  }
+
+  .card img {
+    width: 100%;
+    border-radius: 15px;
+  }
+
+  .card h3 {
+    margin-top: 12px;
+    margin-bottom: 5px;
+    font-size: 1.2rem;
+    color: var(--accent);
+  }
+
+  .card p {
+    font-size: 0.9rem;
+  }
+
+  .card a {
+    display: inline-block;
+    margin-top: 10px;
+    background: var(--accent);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 15px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.85rem;
+    transition: background 0.2s;
+  }
+
+  .card a:hover {
+    background: var(--accent-light);
+  }
+
+  .sns-links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .sns-links a {
+    background: var(--accent);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.2s, transform 0.2s;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  }
+
+  .sns-links a:hover {
+    background: var(--accent-light);
+    transform: translateY(-2px);
+  }
+
+  iframe {
+    width: 100%;
+    height: 600px;
+    border: none;
+    border-radius: 20px;
+    background: var(--card-bg);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+
+  footer {
+    background: #cdd7ff;
+    text-align: center;
+    padding: 25px;
+    font-size: 0.8rem;
+    color: #555;
+    border-top-left-radius: 40px;
+    border-top-right-radius: 40px;
+  }
+
+  /* カスタムカーソルバブル */
+  .bubble {
+    display: none; /* 初期は非表示 */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.8);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s ease, height 0.2s ease, background 0.2s ease;
+    z-index: 1000;
+  }
+
+  /* ホバー時にバブルを少し大きく */
+  nav a:hover ~ .bubble {
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,1);
+  }
+
+</style>
+</head>
+<body>
+
+<header>
+  <h1>BenriDev Portfolio</h1>
+  <nav>
+    <a href="#about">自己紹介</a>
+    <a href="#works">作品</a>
+    <a href="#sns">SNS</a>
+    <a href="#request">要望フォーム</a>
+  </nav>
+</header>
+
+<section id="about">
+  <h2>自己紹介</h2>
+  <div class="intro">
+    <p>BenriDevです。Web・Androidアプリなどを開発しています。</p>
+  </div>
+</section>
+
+<section id="works">
+  <h2>作品一覧</h2>
+  <div class="works">
+    <div class="card">
+      <img src="時間割アイコン.png" alt="アプリ1">
+      <h3>時間割管理アプリ</h3>
+      <p>PCやスマートフォンから時間割や、部活の日程を簡単に確認できる便利Webアプリ</p>
+      <a href="https://time-table-management-school.netlify.app/">サイトはここから</a>
+    </div>
+    <div class="card">
+      <img src="検索ページ.png" alt="アプリ2">
+      <h3>カスタム検索サイト</h3>
+      <p>Webブラウザの起動時ページや、新しいタブページに設定することで、簡単にいろいろなサイトから検索したり、よく使うサイトをすぐ開ける便利Webサイト</p>
+      <a href="https://ataodev6642.github.io/my-start-page/custom.html">サイトはここから</a>
+    </div>
+  </div>
+</section>
+
+<section id="sns">
+  <h2>SNSリンク</h2>
+  <div class="sns-links">
+    <a href="https://x.com/benridev">X(Twitter)</a>
+    <a href="https://github.com/ataodev6642">GitHub</a>
+    <a href="https://www.instagram.com/benridev/">Instagram</a>
+  </div>
+</section>
+
+<section id="request">
+  <h2>こんなアプリ・サイトがあったらいいな要望フォーム</h2>
+  <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdzvUc0upsax-wyD7Xv3UGP-3WqF-XO3xbA4VMyagLQV4Zsew/viewform?usp=dialog">
+    読み込んでいます…
+  </iframe>
+</section>
+
+<footer>
+  © 2025 BenriDev
+</footer>
+
+<!-- カスタムカーソルバブル -->
+<div class="bubble"></div>
+
+<script>
+const bubble = document.querySelector('.bubble');
+const navLinks = document.querySelectorAll('nav a');
+
+// マウス追従
+document.addEventListener('mousemove', e => {
+  bubble.style.left = e.clientX + 'px';
+  bubble.style.top = e.clientY + 'px';
+});
+
+// ナビリンク上でカーソル非表示・バブル表示
+navLinks.forEach(link => {
+  link.addEventListener('mouseenter', () => {
+    document.body.style.cursor = 'none';
+    bubble.style.display = 'block';
+  });
+  link.addEventListener('mouseleave', () => {
+    document.body.style.cursor = 'default';
+    bubble.style.display = 'none';
+  });
+});
+</script>
+
+</body>
+</html>
